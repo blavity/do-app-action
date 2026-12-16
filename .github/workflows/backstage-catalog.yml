@@ -1,0 +1,19 @@
+name: Backstage catalog
+
+on:
+  pull_request:
+    paths:
+      - "catalog-info.yaml"
+      - ".github/workflows/backstage-catalog.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    permissions:
+      contents: read
+    uses: blavity/shared-workflows/.github/workflows/backstage-catalog-validate.yaml@a35e7990aa34d7a2c81c1fa2fb465e58ea488ba4 # backstage-catalog-validate-v1.3.1
+    with:
+      root: "."
